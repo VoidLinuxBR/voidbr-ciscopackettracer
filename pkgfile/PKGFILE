@@ -3,7 +3,7 @@
 pkgname=voidbr-packettracer
 pkgdesc="A cross-platform visual simulation tool designed by Cisco Systems that allows users to create network topologies and imitate modern computer network"
 pkgver=9.0.1
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 license=('custom:Cisco-EULA')
 url="https://github.com/voidlinuxbr/$pkgname"
@@ -12,8 +12,8 @@ provides=()
 options=('!emptydirs' '!strip')
 source=(
   https://www.voidbr.org/iso/cisco/CiscoPacketTracer_901_Ubuntu_64bit.deb
-  CiscoPacketTracer-9.0.1.desktop
-  CiscoPacketTracerPtsa-9.0.1.desktop
+  CiscoPacketTracer-${pkgver}.desktop
+  CiscoPacketTracerPtsa-${pkgver}.desktop
 )
 
 makedepends=(bsdtar)
@@ -36,8 +36,8 @@ package() {
 	bsdtar -xf data.tar.xz -C "$pkgdir/"
 
   mkdir -p $pkgdir/usr/share/applications/
-	install -Dm644 CiscoPacketTracer-9.0.1.desktop $pkgdir/usr/share/applications/
-	install -Dm644 CiscoPacketTracerPtsa-9.0.1.desktop $pkgdir/usr/share/applications/
+	install -Dm644 CiscoPacketTracer-${pkgver}.desktop $pkgdir/usr/share/applications/
+	install -Dm644 CiscoPacketTracerPtsa-${pkgver}.desktop $pkgdir/usr/share/applications/
 
 	# License
 	#install -Dm644 "$pkgdir"/opt/google/chrome/WidevineCdm/LICENSE \
