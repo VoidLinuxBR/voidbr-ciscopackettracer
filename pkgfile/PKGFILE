@@ -35,6 +35,18 @@ package() {
 	echo $pkgdir
 	bsdtar -xf data.tar.xz -C "$pkgdir/"
 
+  # Extrai o AppImage já copiado para dentro do pkgdir
+  cd "$pkgdir/opt/pt"
+  chmod +x packettracer.AppImage
+  ./packettracer.AppImage --appimage-extract
+   
+  # Remove o AppImage original (não precisamos mais dele)
+  rm -f packettracer.AppImage
+   
+	cd ${WORKDIR}
+  # Instala o wrapper que substitui o Exec do .desktop
+  install -Dm755 packettracer "$pkgdir/usr/local/bin/packettracer"
+
   mkdir -p $pkgdir/usr/share/applications/
 	install -Dm644 CiscoPacketTracer-${pkgver}.desktop $pkgdir/usr/share/applications/
 	install -Dm644 CiscoPacketTracerPtsa-${pkgver}.desktop $pkgdir/usr/share/applications/

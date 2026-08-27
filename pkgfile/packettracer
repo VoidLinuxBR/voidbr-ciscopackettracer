@@ -1,0 +1,11 @@
+#!/bin/bash
+# Wrapper para o Cisco Packet Tracer 9.0.1 (AppImage extraído)
+
+APPDIR="/opt/pt/squashfs-root"
+
+cd "$APPDIR" || {
+    echo "Erro: diretório $APPDIR não encontrado." >&2
+    exit 1
+}
+
+exec ./AppRun "$@"
