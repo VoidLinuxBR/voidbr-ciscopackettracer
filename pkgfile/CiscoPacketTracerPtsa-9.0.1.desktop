@@ -2,7 +2,7 @@
 Name=Cisco Packet Tracer 9.0.1 (PTSA)
 Type=Application
 Categories=Education;X-VoidBR-Apps;
-Exec=/usr/local/packettracer -uri=%u
+Exec=/usr/local/bin/packettracer -uri=%u
 Icon=Cisco_Packet_Tracer_9.0.1
 Terminal=false
 StartupNotify=true
